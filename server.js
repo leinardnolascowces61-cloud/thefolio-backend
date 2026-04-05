@@ -16,7 +16,16 @@ const adminRoutes   = require("./routes/admin.routes");
 const app = express();
 
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
-app.use(cors({ origin: "http://localhost:3000", credentials: true }));
+
+app.use(cors({
+origin: [
+'http://localhost:3000',
+'https://thefolio-frontend-1zst.vercel.app', // ← replace this
+],
+
+credentials: true
+}));
+
 app.use(express.json());
 
 
